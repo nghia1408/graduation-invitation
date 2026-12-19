@@ -1,4 +1,4 @@
-# Thiệp mời tốt nghiệp
+# Thiệp mời tốt nghiệp hi
 
 Website thiệp mời cá nhân, bố cục bám theo video `graduation.mp4`, ưu tiên điện thoại. Xây dựng bằng React, Vite, JavaScript, Tailwind CSS, Framer Motion, Swiper và Lucide React. API Cloudflare Worker lưu lời chúc và xác nhận tham dự vào database D1. Khách chọn hiển thị lời chúc trên thiệp hoặc gửi riêng. Hướng dẫn chi tiết cho domain Tenten: [DEPLOY-CLOUDFLARE.md](./DEPLOY-CLOUDFLARE.md).
 
@@ -26,19 +26,19 @@ Build xuất ra `dist/`. Các ảnh, logo, nền và nhạc đã có sẵn trong
 
 Chỉ cần sửa **`src/data/invitation.js`**:
 
-| Nhóm | Nội dung |
-| --- | --- |
-| `student` | Họ tên, chữ ký, chữ viết tắt, chuyên ngành, niên khóa |
-| `university` | Tên trường, tên tiếng Anh, đường dẫn logo |
-| `event` | Ngày `YYYY-MM-DD`, giờ, địa điểm, địa chỉ và Google Maps URL |
-| `defaultGuest` | Cách gọi khách khi URL không có tên |
-| `invitationText`, `letter`, `thankYou` | Lời mời, lá thư, lời cảm ơn |
-| `photos` | Ảnh, mô tả thay thế và chú thích cho gallery/album |
-| `heroImage`, `groupImage`, `memoryPortrait`, `thankYouImage` | Ảnh từng khu vực |
-| `music` | Đường dẫn file âm thanh và tên bản nhạc |
-| `playback` | `speed`: tốc độ tự cuộn (px/giây); `delay`: thời gian chờ bắt đầu (ms) |
-| `seo` | Tiêu đề, mô tả, ảnh chia sẻ, URL website chính thức |
-| `isDemo` | Đặt `false` sau khi đã thay dữ liệu mẫu |
+| Nhóm                                                         | Nội dung                                                               |
+| ------------------------------------------------------------ | ---------------------------------------------------------------------- |
+| `student`                                                    | Họ tên, chữ ký, chữ viết tắt, chuyên ngành, niên khóa                  |
+| `university`                                                 | Tên trường, tên tiếng Anh, đường dẫn logo                              |
+| `event`                                                      | Ngày `YYYY-MM-DD`, giờ, địa điểm, địa chỉ và Google Maps URL           |
+| `defaultGuest`                                               | Cách gọi khách khi URL không có tên                                    |
+| `invitationText`, `letter`, `thankYou`                       | Lời mời, lá thư, lời cảm ơn                                            |
+| `photos`                                                     | Ảnh, mô tả thay thế và chú thích cho gallery/album                     |
+| `heroImage`, `groupImage`, `memoryPortrait`, `thankYouImage` | Ảnh từng khu vực                                                       |
+| `music`                                                      | Đường dẫn file âm thanh và tên bản nhạc                                |
+| `playback`                                                   | `speed`: tốc độ tự cuộn (px/giây); `delay`: thời gian chờ bắt đầu (ms) |
+| `seo`                                                        | Tiêu đề, mô tả, ảnh chia sẻ, URL website chính thức                    |
+| `isDemo`                                                     | Đặt `false` sau khi đã thay dữ liệu mẫu                                |
 
 Thiệp đã điền thông tin **Huỳnh Khánh Ngân**, ngành **Khai thác vận tải**, niên khóa **2023–2026**, trường **UTH**, cơ sở số 2 Võ Oanh. Sự kiện diễn ra ngày **27/12/2026, 14:00–16:00** theo thông tin chủ thiệp cung cấp. Logo nền trong suốt nằm tại `public/logo/uth-transparent.png`; bản gốc được giữ tại `public/logo/uth.png`. `event.mapsUrl` mở địa điểm trên Google Maps; `event.mapsEmbedUrl` dùng bản đồ nhúng, chỉ tải khi khách bấm **Xem bản đồ tại đây**. Bộ 12 ảnh thật đã được chủ thiệp duyệt và đưa vào `public/images/khanh-ngan/`; xem danh sách tại `docs/photos.md`. `event.time` và `endTime` là giờ địa phương tại múi giờ `event.timezone` (mặc định Việt Nam); thiệp không chuyển đổi giờ theo thiết bị khách.
 
@@ -54,8 +54,8 @@ https://ten-thiep.vercel.app/?guest=Minh%20Anh
 Tên được lấy bằng `URLSearchParams`, giới hạn 100 ký tự và hiển thị bằng React text để không thực thi HTML. Với tên có dấu, có thể tạo URL bằng:
 
 ```js
-const link = new URL('https://ten-thiep.vercel.app/');
-link.searchParams.set('guest', 'Minh Anh');
+const link = new URL("https://ten-thiep.vercel.app/");
+link.searchParams.set("guest", "Minh Anh");
 console.log(link.href);
 ```
 
@@ -170,4 +170,5 @@ Các ảnh minh họa ban đầu từ George Pak trên Pexels đã được thay
 Nền lụa và biểu trưng SVG được thiết kế trong dự án. `scripts/download-assets.py` là tiện ích tải lại ảnh (cần Python và Pillow); `scripts/generate-music.py` tạo lại nhạc bằng Python standard library. Hai script này không tham gia build.
 
 Tài liệu thư viện: [Tailwind + Vite](https://tailwindcss.com/docs/installation/using-vite), [Swiper React](https://swiperjs.com/react).
+
 # graduation-invitation

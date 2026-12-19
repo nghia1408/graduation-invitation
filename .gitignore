@@ -1,0 +1,11 @@
+node_modules/
+.wrangler/
+.dev.vars*
+wishes-backup*.sql
+dist/
+.reference/
+.qa/
+graduation.mp4
+*.log
+.env*
+!.env.example
